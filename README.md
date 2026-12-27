@@ -1,5 +1,7 @@
 # VendeurIA
 
+Démo en ligne : https://vendeuria.vercel.app
+
 Assistant IA de vente pour NovaShop, une boutique fictive au Bénin. Le client dit son besoin et son budget, l'assistant recommande les produits du catalogue disponibles en stock, sans jamais inventer un prix ou un produit.
 
 ## Fonctionnalités
