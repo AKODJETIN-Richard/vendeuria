@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VendeurIA
 
-## Getting Started
+Assistant IA de vente pour NovaShop, une boutique fictive au Bénin. Le client dit son besoin et son budget, l'assistant recommande les produits du catalogue disponibles en stock, sans jamais inventer un prix ou un produit.
 
-First, run the development server:
+## Fonctionnalités
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Catalogue structuré : nom, catégorie, prix en FCFA, stock, description
+- Extraction du budget depuis la question du client, par exemple 150000 FCFA
+- Détection de la catégorie demandée : téléphone ou ordinateur
+- Filtrage avant l'appel IA : seuls les produits en stock et dans le budget sont envoyés au modèle
+- Si le budget est trop bas, l'assistant le dit honnêtement et propose l'alternative la moins chère au-dessus du budget
+- Un produit en rupture de stock n'est jamais recommandé comme disponible
+- Réponses en Markdown avec tableaux comparatifs, et liste des produits considérés
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- React, Next.js, TypeScript
+- Tailwind CSS
+- react-markdown et remark-gfm pour l'affichage des réponses et tableaux
+- API Groq, modèle openai/gpt-oss-120b
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Sécurité
 
-## Learn More
+- La clé API reste côté serveur dans .env.local
+- Elle n'est jamais exposée dans le navigateur
+- Les fichiers .env sont ignorés par Git
+- Les règles métier, budget, stock, catégorie, sont appliquées côté serveur avant l'appel au modèle
 
-To learn more about Next.js, take a look at the following resources:
+## Lancer en local
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    npm install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Créer un fichier .env.local avec GROQ_API_KEY=ta_cle_groq, puis :
 
-## Deploy on Vercel
+    npm run dev
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Ouvrir http://localhost:3000
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Limites connues
+
+- Le catalogue est un fichier TypeScript, pas encore une base de données
+- La détection de catégorie couvre téléphone et ordinateur, pas encore les autres catégories
+- Pas encore de panier ni de commande, seulement la recommandation
